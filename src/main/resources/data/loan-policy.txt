@@ -1,0 +1,8 @@
+Loan Policy
+
+Loan eligibility depends on age, income, employment type, existing obligations, credit score, repayment capacity, and bank underwriting checks.
+Personal loan applicants generally need stable income, valid identity/address proof, bank statements, and acceptable debt-to-income ratio.
+Home loan applicants may need property documents, income proof, KYC documents, and valuation or legal clearance of the property.
+Indicative personal loan eligibility starts from a monthly income of 30000 INR for salaried customers, but this is not a guarantee of approval.
+Prepayment, foreclosure, processing fees, and interest rates vary by product and must be confirmed from the active schedule of charges.
+If the assistant cannot answer a loan question from policy context, customers should contact loan support or visit the nearest branch.

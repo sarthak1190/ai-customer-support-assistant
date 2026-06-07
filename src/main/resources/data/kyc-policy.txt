@@ -1,0 +1,8 @@
+KYC Policy
+
+KYC is mandatory for account opening and continued use of regulated banking services.
+Customers may need to provide proof of identity, proof of address, PAN or tax identification details, date of birth, photograph, and any additional documents required by regulation.
+Digital KYC may include document upload, live photo verification, video verification, or OTP-based validation where permitted.
+If KYC is incomplete or expired, account services may be restricted until the customer submits updated documents.
+Customers should never share OTPs, passwords, PINs, full card numbers, CVV, or internet banking credentials during KYC.
+For failed or pending KYC verification, customers should check document clarity, matching personal details, and regulatory eligibility.

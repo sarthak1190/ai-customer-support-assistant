@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ai-support-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ai_support}
+      POSTGRES_USER: ${DB_USERNAME:-ai_support}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ai_support}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-ai_support} -d ${DB_NAME:-ai_support}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: ai-customer-support-assistant
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-ai_support}
+      DB_USERNAME: ${DB_USERNAME:-ai_support}
+      DB_PASSWORD: ${DB_PASSWORD:-ai_support}
+      SPRING_AI_MODEL_CHAT: ${SPRING_AI_MODEL_CHAT:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:latest}
+      AI_MOCK_FALLBACK_ENABLED: ${AI_MOCK_FALLBACK_ENABLED:-true}
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

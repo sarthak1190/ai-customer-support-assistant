@@ -1,0 +1,9 @@
+Account Opening and Access Policy
+
+Savings account opening requires valid KYC documents, contact details, nominee information where applicable, and acceptance of account terms.
+Minimum balance requirements vary by account variant and customer segment.
+Customers can reset passwords through the official mobile app or internet banking portal using registered mobile number verification and additional authentication.
+The bank will never ask customers to reveal passwords, OTPs, PINs, CVV, or full card details for password reset.
+For transaction issues, customers should provide transaction ID, amount, date, beneficiary or merchant details, and current transaction status.
+Failed debit transactions are normally reversed after reconciliation if funds were debited and the merchant or beneficiary did not receive the amount.
+Customers should immediately report suspected fraud, unauthorized transactions, or account takeover attempts through official support channels.

@@ -1,0 +1,68 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ai-customer-support-assistant
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_name
+    username: ${USERNAME}
+    password: ${PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          time_zone: UTC
+  ai:
+
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:llama3.1:latest}
+          temperature: ${OLLAMA_TEMPERATURE:0.7}
+
+assistant:
+  ai:
+    mock-fallback-enabled: ${AI_MOCK_FALLBACK_ENABLED:true}
+  prompt:
+    max-context-characters: ${MAX_CONTEXT_CHARACTERS:4000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.sarthak.aiassistant: INFO
+    org.springframework.ai: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:-no-request-id}] %logger{36} - %msg%n"
+
+info:
+  app:
+    name: ai-customer-support-assistant
+    description: Banking and fintech AI customer support assistant
+    version: 0.0.1-SNAPSHOT
